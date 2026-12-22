@@ -1,0 +1,41 @@
+name: arrow
+version: 0.1.0
+
+authors:
+  - Stephen Belanger
+
+description: |
+  Umbrella Apache Arrow shard for Crystal re-exporting buffers, schemas, arrays,
+  compute kernels (select, arith, ord, cast), row encoding, and C Data Interface FFI.
+
+dependencies:
+  arrow-buffer:
+    github: arrow-cr/arrow-buffer
+    branch: main
+  arrow-schema:
+    github: arrow-cr/arrow-schema
+    branch: main
+  arrow-array:
+    github: arrow-cr/arrow-array
+    branch: main
+  arrow-select:
+    github: arrow-cr/arrow-select
+    branch: main
+  arrow-arith:
+    github: arrow-cr/arrow-arith
+    branch: main
+  arrow-ord:
+    github: arrow-cr/arrow-ord
+    branch: main
+  arrow-cast:
+    github: arrow-cr/arrow-cast
+    branch: main
+  arrow-row:
+    github: arrow-cr/arrow-row
+    branch: main
+  arrow-ffi:
+    github: arrow-cr/arrow-ffi
+    branch: main
+
+crystal: '>= 1.22.0'
+license: MIT
