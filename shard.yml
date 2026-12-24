@@ -1,6 +1,5 @@
 name: arrow
-version: 0.1.0
-
+version: 1.0.0
 authors:
   - Stephen Belanger
 
@@ -36,6 +35,10 @@ dependencies:
   arrow-ffi:
     github: arrow-cr/arrow-ffi
     branch: main
+
+homepage: https://github.com/arrow-cr/arrow
+repository: https://github.com/arrow-cr/arrow
+documentation: https://arrow-cr.github.io/arrow
 
 crystal: '>= 1.22.0'
 license: MIT
