@@ -38,7 +38,7 @@ Add this to your application's `shard.yml`:
 dependencies:
   arrow:
     github: arrow-cr/arrow
-    branch: main
+    version: ~> 1.0.0
 ```
 
 ## Quick Example
