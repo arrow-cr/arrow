@@ -552,7 +552,7 @@ describe "Arrow-RS Parity Upgrades" do
 
         cols = [dec, bin, iv, ca, na] of Arrow::ColumnArray
         enc = Arrow::RowEncoder.encode(cols, 3, pool)
-        decoded = Arrow::RowEncoder.decode(enc.data.data_ptr, enc.offsets_ptr, 3, cols.map(&.data_type), pool)
+        decoded = Arrow::RowEncoder.decode(enc, cols.map(&.data_type), pool)
 
         decoded[0].as(Arrow::Decimal128Array).to_a.should eq([12345_i128, nil, -99_i128])
         decoded[1].as(Arrow::BinaryViewArray).to_a.should eq([Bytes[0, 1], nil, Bytes[9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 11, 12, 13, 14]])
@@ -639,7 +639,7 @@ describe "Arrow-RS Parity Upgrades" do
   end
   describe "Umbrella Cross-Shard Integration" do
     it "chains compare, filter_batch, selection-aware sum, cast, and CDataInterface roundtrip" do
-      Arrow::VERSION.should eq("1.0.0")
+      Arrow::VERSION.should eq("1.0.1")
       with_checked_pool do |pool|
         schema = Arrow::Schema.new([
           Arrow::Field.new("x", Arrow::DataType.int64, nullable: false),

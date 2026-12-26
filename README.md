@@ -11,10 +11,10 @@ Requiring `arrow` pulls in and re-exports the 9 foundational core Arrow shards:
 | [`arrow-buffer`](https://github.com/arrow-cr/arrow-buffer) | 64-byte aligned off-GC `AlignedBuffer`, slab-cached `MemoryPool`, `ValidityBitmap`, `BytesUtil`, `CancellationToken`, and `Arrow::Error` hierarchy |
 | [`arrow-schema`](https://github.com/arrow-cr/arrow-schema) | Compact 16-byte `DataType`, `Field`, `Schema`, `TimeUnit`, `IntervalUnit`, and `TypeKind` |
 | [`arrow-array`](https://github.com/arrow-cr/arrow-array) | Flat & nested `ColumnArray`s (`PrimitiveArray`, `BooleanArray`, `Utf8ViewArray`, `BinaryViewArray`, `Decimal128Array`, `IntervalArray`, `ListArray`, `StructArray`, `MapArray`, `DictionaryArray`), builders, `RecordBatch`, `SelectionVector`, `BatchStream`, and `DictionaryEncoder` |
-| [`arrow-select`](https://github.com/arrow-cr/arrow-select) | `take`, `take_nullable`, `filter`, `filter_batch`, `zip`/`if_then_else`, `compact`, `concat_arrays`, and `concat_batches` |
-| [`arrow-arith`](https://github.com/arrow-cr/arrow-arith) | Vectorized primitive & `Decimal128` arithmetic, bitwise integer kernels, SQL Kleene boolean logic, and `sum`/`min`/`max` reductions |
+| [`arrow-select`](https://github.com/arrow-cr/arrow-select) | `take`, `take_nullable`, `filter`, `filter_batch`, `zip`/`if_then_else`, `interleave`, `compact`, `concat_arrays`, and `concat_batches` |
+| [`arrow-arith`](https://github.com/arrow-cr/arrow-arith) | Vectorized primitive, `Decimal128`, date, timestamp & duration arithmetic, bitwise integer kernels, SQL Kleene boolean logic, and `sum`/`min`/`max` reductions |
 | [`arrow-ord`](https://github.com/arrow-cr/arrow-ord) | Vectorized `compare`, `compare_scalar`, `is_distinct_from`, `is_not_distinct_from`, and `eq`/`neq`/`lt`/`lte`/`gt`/`gte` |
-| [`arrow-cast`](https://github.com/arrow-cr/arrow-cast) | Strict and non-strict vectorized numeric casting (`cast_numeric`) |
+| [`arrow-cast`](https://github.com/arrow-cr/arrow-cast) | Strict and non-strict casts between all types (`cast`), vectorized for numbers (`cast_numeric`) |
 | [`arrow-row`](https://github.com/arrow-cr/arrow-row) | Canonical hash-key & order-preserving memcmp-sortable multi-column row encoding (`RowEncoder`, `EncodedRows`) |
 | [`arrow-ffi`](https://github.com/arrow-cr/arrow-ffi) | Zero-copy Arrow C Data Interface & C Stream Interface FFI (`ArrowCABI`, `CDataInterface`) |
 
@@ -77,6 +77,7 @@ pool.trim_cache
 crystal tool format --check src spec
 crystal spec
 crystal spec -Dexecution_context
+crystal spec --release -Darrow_gc_stress # finds buffers used after they were garbage-collected
 ```
 
 ## License
