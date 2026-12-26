@@ -639,7 +639,7 @@ describe "Arrow-RS Parity Upgrades" do
   end
   describe "Umbrella Cross-Shard Integration" do
     it "chains compare, filter_batch, selection-aware sum, cast, and CDataInterface roundtrip" do
-      Arrow::VERSION.should eq("1.0.1")
+      Arrow::VERSION.should eq("1.0.2")
       with_checked_pool do |pool|
         schema = Arrow::Schema.new([
           Arrow::Field.new("x", Arrow::DataType.int64, nullable: false),

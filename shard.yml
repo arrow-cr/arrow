@@ -1,5 +1,5 @@
 name: arrow
-version: 1.0.1
+version: 1.0.2
 authors:
   - Stephen Belanger
 
@@ -10,31 +10,31 @@ description: |
 dependencies:
   arrow-buffer:
     github: arrow-cr/arrow-buffer
-    version: ~> 1.0.0
+    version: ~> 1.0.2
   arrow-schema:
     github: arrow-cr/arrow-schema
-    version: ~> 1.0.0
+    version: ~> 1.0.2
   arrow-array:
     github: arrow-cr/arrow-array
-    version: ~> 1.0.0
+    version: ~> 1.0.2
   arrow-select:
     github: arrow-cr/arrow-select
-    version: ~> 1.0.0
+    version: ~> 1.0.2
   arrow-arith:
     github: arrow-cr/arrow-arith
-    version: ~> 1.0.0
+    version: ~> 1.0.2
   arrow-ord:
     github: arrow-cr/arrow-ord
-    version: ~> 1.0.0
+    version: ~> 1.0.2
   arrow-cast:
     github: arrow-cr/arrow-cast
-    version: ~> 1.0.0
+    version: ~> 1.0.2
   arrow-row:
     github: arrow-cr/arrow-row
-    version: ~> 1.0.0
+    version: ~> 1.0.2
   arrow-ffi:
     github: arrow-cr/arrow-ffi
-    version: ~> 1.0.0
+    version: ~> 1.0.2
 
 homepage: https://github.com/arrow-cr/arrow
 repository: https://github.com/arrow-cr/arrow
